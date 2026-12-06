@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run unit tests
+        run: cargo test --locked
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Package plugin archive (.zip & .fmplugin)
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "dev-$($env:GITHUB_SHA.Substring(0,7))" }
+          $stageDir = "dist/lrclib-lyrics"
+          New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
+          Copy-Item "plugin.json" "$stageDir/"
+          Copy-Item "target/release/lrclib-lyrics.exe" "$stageDir/"
+          Copy-Item "README.md" "$stageDir/"
+          Copy-Item "LICENSE" "$stageDir/"
+          $zipName = "ffp-lrclib-$tag-windows-x64.zip"
+          $fmName = "ffp-lrclib-$tag-windows-x64.fmplugin"
+          Compress-Archive -Path "$stageDir" -DestinationPath $zipName -Force
+          Copy-Item $zipName $fmName -Force
+          echo "ZIP_NAME=$zipName" >> $env:GITHUB_ENV
+          echo "FM_NAME=$fmName" >> $env:GITHUB_ENV
+
+      - name: Upload Release assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.FM_NAME }}
+            ${{ env.ZIP_NAME }}
+          generate_release_notes: true

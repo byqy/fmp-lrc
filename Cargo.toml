@@ -1,0 +1,21 @@
+[package]
+name = "lrclib-lyrics"
+version = "0.1.0"
+edition = "2021"
+description = "FlashMusic LRCLIB lyrics plugin"
+
+[[bin]]
+name = "lrclib-lyrics"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", default-features = false, features = ["tls", "gzip"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
