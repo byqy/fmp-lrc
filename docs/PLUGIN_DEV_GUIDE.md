@@ -1,6 +1,26 @@
 # FlashMusic 插件开发指南（开发者 & AI 编码助手通用规范）
 
-> **用途**：本文档是 **FlashMusic（`xyz.byqy.flashmusic`）插件协议 `api_version = 1`** 的唯一权威外部开发契约。你可以直接将本文件复制到独立的插件仓库（如 `README` 或 `AGENTS.md` / `docs/`），供人类开发者或 AI 助手对照开发，无需阅读 FlashMusic 宿主源码。
+> **用途**：本文档是 **FlashMusic（`xyz.byqy.flashmusic`）插件协议 `api_version = 1`** 的唯一权威外部开发契约。你可以直接将本文件复制到独立的插件仓库（如 `docs/PLUGIN_DEV_GUIDE.md` 或 `AGENTS.md` 旁），供人类开发者或 AI 助手对照开发，无需阅读 FlashMusic 宿主源码。
+>
+> **官方在线源**：`https://raw.githubusercontent.com/byqy/FlashMusic/main/docs/PLUGIN_DEV_GUIDE.md`
+
+---
+
+## 0. 如何更新本指南（人类与 AI 通用）
+
+- **致 AI 编码助手**：当用户要求「更新/同步插件开发指南」时，请直接执行以下步骤，无需向用户索要源文件：
+  1. 从官方在线源拉取最新版本（优先使用网络工具或命令下载 `https://raw.githubusercontent.com/byqy/FlashMusic/main/docs/PLUGIN_DEV_GUIDE.md`）；
+  2. 校验下载内容以 `# FlashMusic 插件开发指南` 开头（防止网络错误页覆盖原文件），随后以 UTF-8 覆盖更新当前插件仓库中的本文件；
+  3. 用 `git diff` 简要总结本次协议/规范的变化要点，并检查当前插件代码是否需要同步适配（例如扩展名、槽位、权限或 `effects` 字段变化）。
+- **致人类开发者（一行命令同步）**：
+  - PowerShell（将路径替换为本文件在你仓库中的实际路径）：
+    ```powershell
+    Invoke-WebRequest -Uri "https://raw.githubusercontent.com/byqy/FlashMusic/main/docs/PLUGIN_DEV_GUIDE.md" -OutFile "docs/PLUGIN_DEV_GUIDE.md"
+    ```
+  - curl：
+    ```bash
+    curl -fsSL "https://raw.githubusercontent.com/byqy/FlashMusic/main/docs/PLUGIN_DEV_GUIDE.md" -o "docs/PLUGIN_DEV_GUIDE.md"
+    ```
 
 ---
 
@@ -46,7 +66,8 @@
       "id": "open_main",
       "mount": "titlebar.action",
       "label": "打开工具",
-      "tooltip": "打开我的插件"
+      "tooltip": "打开我的插件",
+      "icon": "download"
     },
     {
       "id": "download_lyric",
@@ -124,7 +145,7 @@
 
 | `mount` | 显示位置 | 备注 |
 | --- | --- | --- |
-| `titlebar.action` | 标题栏右侧（设置按钮左侧） | 悬停显示 `tooltip`（缺省为 `label`） |
+| `titlebar.action` | 标题栏右侧（设置按钮左侧） | 悬停显示 `tooltip`（缺省为 `label`）；支持可选 `icon` 字段指定内置图标：`plug`（默认）、`download`、`search`、`music`/`note`、`sparkles`/`star`、`folder`、`heart`、`bookmark`/`playlist`、`settings`/`gear`、`plus`/`add`、`locate` |
 | `sidebar.footer` | 歌单侧栏底部（「新建歌单」下方） | 显示 `label` |
 | `track.action` | 歌曲行 hover 操作区统一扩展菜单 | 触发时 `context.target_track` 为被点击歌曲 |
 | `lyrics.empty` | 歌词面板「暂无歌词」提示下方按钮组 | 仅无歌词时可见 |
@@ -314,6 +335,7 @@
       "options": ["lrc", "txt"],
       "value": "lrc"
     },
+    // 注：select 渲染为折叠式下拉选框（适合选项较多时节省空间）；少量快捷选项请用 chips。
     {
       "type": "progress",
       "value": 0.6,
@@ -506,9 +528,10 @@ $req | python .\main.py
 检查最后一行是否为合法 JSON 且包含 `"ok": true` 或 `"ok": false`。
 
 ### 8.2 打包发布与实机联调
-- **推荐分发方式（压缩包一键安装）**：
-  - 将插件打包为 **`.zip`** 或 **`.fmplugin`** 压缩包（支持两种结构：根目录直接包含 `plugin.json`，或内含单个顶层文件夹 `<id>/plugin.json`；解压总大小上限 `100 MB`，严禁包含 `..` 越界路径）。
-  - 用户在 FlashMusic → 设置 → **插件** 点击「**导入插件**」选择压缩包即可自动校验、解压安装或覆盖升级（保留原有配置与启用状态），也可在卡片右上角一键「卸载」。
+- **推荐分发方式（`.fmplugin` 一键安装）**：
+  - 将插件以 ZIP 格式打包并将扩展名命名为 **`.fmplugin`**（仅识别 `.fmplugin` 扩展名；支持两种结构：根目录直接包含 `plugin.json`，或内含单个顶层文件夹 `<id>/plugin.json`；解压总大小上限 `100 MB`，严禁包含 `..` 越界路径）。
+  - **双击安装（推荐）**：通过 NSIS 安装器安装 FlashMusic 后，系统已自动注册 `.fmplugin` 文件关联；用户直接双击 `.fmplugin` 文件（无论软件未启动还是驻留托盘）即可唤起主窗、自动校验安装或覆盖升级（保留原有配置与启用状态），并跳转至「设置 → 插件」页面。
+  - **手动导入**：也可在 FlashMusic → 设置 → **插件** 点击「**导入插件**」选择 `.fmplugin` 文件安装，或在插件卡片右上角一键「卸载」。
 - **开发期热联调**：
   1. 在设置 → **插件** 点击「打开插件目录」（`%APPDATA%\xyz.byqy.flashmusic\plugins\`）。
   2. 用 `mklink /J` 建立目录联接直接指向你的插件源码目录，改代码即生效。

@@ -11,9 +11,9 @@ A Rust-based lyrics plugin for [FlashMusic](https://github.com/byqy/FlashMusic) 
 
 ## Installation
 
-### Option 1: One-Click Archive Import (Recommended)
+### Option 1: One-Click `.fmplugin` Install (Recommended)
 1. Download the latest `.fmplugin` package from [Releases](https://github.com/byqy/fmp-lrc/releases).
-2. Open FlashMusic → Settings → **Plugins** → click **Import Plugin** and select the downloaded archive to automatically validate, install, or upgrade in place (preserving your settings and enabled state).
+2. **Double-click to install**: Double-click the downloaded `.fmplugin` file to launch FlashMusic and automatically validate, install, or upgrade in place (preserving your settings and enabled state). You can also import it manually via FlashMusic → Settings → **Plugins** → **Import Plugin**.
 3. Enable the plugin toggle to start using it.
 
 ### Option 2: Build & Package Locally
