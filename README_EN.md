@@ -1,4 +1,4 @@
-# ffp-lrclib — Lyrics Plugin for FlashMusic
+# fmp-lrc — Lyrics Plugin for FlashMusic
 
 [中文](./README.md) | English
 
@@ -12,7 +12,7 @@ A Rust-based lyrics plugin for [FlashMusic](https://github.com/byqy/FlashMusic) 
 ## Installation
 
 ### Option 1: One-Click Archive Import (Recommended)
-1. Download the latest `.fmplugin` package from [Releases](https://github.com/byqy/ffp-lrclib/releases).
+1. Download the latest `.fmplugin` package from [Releases](https://github.com/byqy/fmp-lrc/releases).
 2. Open FlashMusic → Settings → **Plugins** → click **Import Plugin** and select the downloaded archive to automatically validate, install, or upgrade in place (preserving your settings and enabled state).
 3. Enable the plugin toggle to start using it.
 

@@ -35,8 +35,8 @@ jobs:
           Copy-Item "target/release/lrclib-lyrics.exe" "$stageDir/"
           Copy-Item "README.md" "$stageDir/"
           Copy-Item "LICENSE" "$stageDir/"
-          $tmpZip = "ffp-lrclib-$tag-windows-x64.zip"
-          $fmName = "ffp-lrclib-$tag-windows-x64.fmplugin"
+          $tmpZip = "fmp-lrc-$tag-windows-x64.zip"
+          $fmName = "fmp-lrc-$tag-windows-x64.fmplugin"
           Compress-Archive -Path "$stageDir" -DestinationPath $tmpZip -Force
           Move-Item $tmpZip $fmName -Force
           echo "FM_NAME=$fmName" >> $env:GITHUB_ENV
