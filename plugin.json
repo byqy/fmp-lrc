@@ -2,7 +2,7 @@
   "api_version": 1,
   "id": "lrclib-lyrics",
   "name": "多源歌词 (LRCLIB / 网易云 / 酷狗)",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "author": "byqy",
   "description": "聚合 LRCLIB、网易云、酷狗多平台歌词源，支持无歌词自动下载与手动搜索切换源更换歌词",
   "permissions": [

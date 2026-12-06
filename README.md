@@ -1,5 +1,7 @@
 # ffp-lrclib — FlashMusic 歌词插件
 
+中文 | [English](./README_EN.md)
+
 基于 Rust 开发的 [FlashMusic](https://github.com/byqy/FlashMusic) 歌词插件（协议 `api_version = 1`，插件 ID：`lrclib-lyrics`）。
 
 ## 功能特性
