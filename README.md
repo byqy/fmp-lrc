@@ -2,7 +2,7 @@
 
 中文 | [English](./README_EN.md)
 
-基于 Rust 开发的 [FlashMusic](https://github.com/byqy/FlashMusic) 歌词插件（协议 `api_version = 1`，插件 ID：`lrclib-lyrics`）。
+基于 Rust 开发的 [FlashMusic](https://github.com/byqy/FlashMusic) 歌词插件（协议 `api_version = 1`，插件 ID：`fmp-lrc`）。
 
 ## 功能特性
 
@@ -21,17 +21,17 @@
 ```powershell
 cargo test
 cargo build --release
-Copy-Item .\target\release\lrclib-lyrics.exe .\lrclib-lyrics.exe -Force
+Copy-Item .\target\release\fmp-lrc.exe .\fmp-lrc.exe -Force
 
 # 打包为可一键导入的 .fmplugin 压缩包
-$stage = ".\target\package\lrclib-lyrics"
+$stage = ".\target\package\fmp-lrc"
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
-Copy-Item .\plugin.json, .\lrclib-lyrics.exe, .\README.md, .\LICENSE $stage -Force
-Compress-Archive -Path $stage -DestinationPath .\lrclib-lyrics.zip -Force
-Move-Item .\lrclib-lyrics.zip .\lrclib-lyrics.fmplugin -Force
+Copy-Item .\plugin.json, .\fmp-lrc.exe, .\README.md, .\LICENSE $stage -Force
+Compress-Archive -Path $stage -DestinationPath .\fmp-lrc.zip -Force
+Move-Item .\fmp-lrc.zip .\fmp-lrc.fmplugin -Force
 ```
 
-开发期热联调也可使用 `mklink /J "%APPDATA%\xyz.byqy.flashmusic\plugins\lrclib-lyrics" "<本仓库路径>"` 软链接，回到设置页点「刷新」即可。
+开发期热联调也可使用 `mklink /J "%APPDATA%\xyz.byqy.flashmusic\plugins\fmp-lrc" "<本仓库路径>"` 软链接，回到设置页点「刷新」即可。
 
 ## License
 

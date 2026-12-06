@@ -98,7 +98,7 @@ fn handle_hook(req: &PluginRequest, cfg: &PluginConfig) {
                 emit_ok(effects);
             }
             Err(e) => {
-                eprintln!("[lrclib-lyrics] lyrics_save rejected: {e}");
+                eprintln!("[fmp-lrc] lyrics_save rejected: {e}");
                 emit_ok(Vec::new());
             }
         },
@@ -107,7 +107,7 @@ fn handle_hook(req: &PluginRequest, cfg: &PluginConfig) {
             emit_ok(Vec::new());
         }
         Err(e) => {
-            eprintln!("[lrclib-lyrics] auto_match error: {e}");
+            eprintln!("[fmp-lrc] auto_match error: {e}");
             emit_ok(Vec::new());
         }
     }

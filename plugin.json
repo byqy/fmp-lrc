@@ -1,6 +1,6 @@
 {
   "api_version": 1,
-  "id": "lrclib-lyrics",
+  "id": "fmp-lrc",
   "name": "多源歌词 (LRCLIB / 网易云 / 酷狗)",
   "version": "1.0.0",
   "author": "byqy",
@@ -11,7 +11,7 @@
     "lyrics.write",
     "events.playback"
   ],
-  "command": ["lrclib-lyrics.exe"],
+  "command": ["fmp-lrc.exe"],
   "timeout_ms": 15000,
   "slots": [
     {

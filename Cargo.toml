@@ -1,11 +1,11 @@
 [package]
-name = "lrclib-lyrics"
+name = "fmp-lrc"
 version = "1.0.0"
 edition = "2021"
-description = "FlashMusic LRCLIB lyrics plugin"
+description = "FlashMusic multi-source lyrics plugin"
 
 [[bin]]
-name = "lrclib-lyrics"
+name = "fmp-lrc"
 path = "src/main.rs"
 
 [dependencies]

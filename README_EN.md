@@ -2,7 +2,7 @@
 
 [中文](./README.md) | English
 
-A Rust-based lyrics plugin for [FlashMusic](https://github.com/byqy/FlashMusic) (protocol `api_version = 1`, plugin ID: `lrclib-lyrics`).
+A Rust-based lyrics plugin for [FlashMusic](https://github.com/byqy/FlashMusic) (protocol `api_version = 1`, plugin ID: `fmp-lrc`).
 
 ## Features
 
@@ -21,17 +21,17 @@ A Rust-based lyrics plugin for [FlashMusic](https://github.com/byqy/FlashMusic) 
 ```powershell
 cargo test
 cargo build --release
-Copy-Item .\target\release\lrclib-lyrics.exe .\lrclib-lyrics.exe -Force
+Copy-Item .\target\release\fmp-lrc.exe .\fmp-lrc.exe -Force
 
 # Package into an importable .fmplugin archive
-$stage = ".\target\package\lrclib-lyrics"
+$stage = ".\target\package\fmp-lrc"
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
-Copy-Item .\plugin.json, .\lrclib-lyrics.exe, .\README.md, .\LICENSE $stage -Force
-Compress-Archive -Path $stage -DestinationPath .\lrclib-lyrics.zip -Force
-Move-Item .\lrclib-lyrics.zip .\lrclib-lyrics.fmplugin -Force
+Copy-Item .\plugin.json, .\fmp-lrc.exe, .\README.md, .\LICENSE $stage -Force
+Compress-Archive -Path $stage -DestinationPath .\fmp-lrc.zip -Force
+Move-Item .\fmp-lrc.zip .\fmp-lrc.fmplugin -Force
 ```
 
-For local development, you can also create a directory junction with `mklink /J "%APPDATA%\xyz.byqy.flashmusic\plugins\lrclib-lyrics" "<repo-path>"` and click **Refresh** in Settings.
+For local development, you can also create a directory junction with `mklink /J "%APPDATA%\xyz.byqy.flashmusic\plugins\fmp-lrc" "<repo-path>"` and click **Refresh** in Settings.
 
 ## License
 
