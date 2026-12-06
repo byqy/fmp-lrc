@@ -12,7 +12,7 @@
 ## 安装到 FlashMusic
 
 ### 方式一：压缩包一键导入（推荐）
-1. 在 [Releases](https://github.com/byqy/ffp-lrclib/releases) 下载最新的 `.fmplugin` 或 `.zip` 安装包。
+1. 在 [Releases](https://github.com/byqy/ffp-lrclib/releases) 下载最新的 `.fmplugin` 安装包。
 2. 打开 FlashMusic → 设置 → **插件** → 点击「**导入插件**」，选择下载的压缩包即可自动校验、解压安装或覆盖升级（保留原有配置与启用状态）。
 3. 开启插件开关即可使用。
 
