@@ -4,8 +4,11 @@ use serde::Deserialize;
 use std::thread;
 use std::time::Duration;
 
-const USER_AGENT_LRCLIB: &str =
-    "FlashMusic-LRCLIB/1.0.0 (https://github.com/byqy/fmp-lrc)";
+const USER_AGENT_LRCLIB: &str = concat!(
+    "FlashMusic-LRCLIB/",
+    env!("CARGO_PKG_VERSION"),
+    " (https://github.com/byqy/fmp-lrc)"
+);
 const USER_AGENT_BROWSER: &str =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 
